@@ -1,0 +1,88 @@
+/* ===== Paleta AVH en azules y celestes ===== */
+:root{
+  --outer:#0b3a5e;   /* azul marino profundo */
+  --mid:#1f6aa5;     /* azul medio institucional */
+  --inner:#d7eaf8;   /* celeste claro para contenido */
+  --bg:#f5fbff;      /* fondo muy claro azulado */
+  --ink:#0b2336;     /* texto principal */
+  --line:#c5dff1;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial,sans-serif;
+  color:var(--ink); background:var(--bg);
+}
+a{color:#0f5491}
+a:hover{text-decoration:none}
+.skip{position:absolute;left:-9999px;top:-9999px}
+.skip:focus{left:12px;top:12px;background:#fff;padding:.5rem .7rem;border-radius:10px}
+
+/* ===== Encabezado + nav ===== */
+.site-header{
+  padding:18px 20px 10px;
+  background:linear-gradient(180deg, #0b3a5e 0%, #125079 100%);
+  color:#eaf4ff;
+  border-bottom:4px solid #0a2f4c;
+}
+.brand{display:flex;gap:12px;align-items:center}
+.emblem{font-size:34px}
+.sub{margin:.2rem 0 0;opacity:.85}
+
+.nav ul{
+  list-style:none; padding:10px 0 0; margin:10px 0 0;
+  display:flex; flex-wrap:wrap; gap:10px;
+}
+.nav a{
+  background:#e7f3ff; color:#0b3a5e; border:1px solid var(--line);
+  padding:.45rem .7rem; border-radius:10px; display:inline-block;
+}
+.nav a:hover{background:#d9ecff}
+
+/* ===== Marco del layout único ===== */
+.frame{
+  max-width:1100px; margin:20px auto; padding:14px;
+  background:var(--outer); border-radius:16px;
+}
+
+/* Grid principal: artículo + aside derecha */
+.main-grid{
+  display:grid; gap:12px;
+  grid-template-columns:2.1fr .9fr; align-items:start;
+}
+.card, .aside .widget, .section{
+  background:var(--mid); color:#062033; border-radius:12px; padding:10px;
+}
+.card-head{
+  background:color-mix(in oklab, var(--inner) 90%, #fff 10%);
+  border-radius:10px; padding:10px; margin-bottom:8px;
+  border:1px solid var(--line);
+}
+.card-body{
+  background:var(--inner); border-radius:10px; padding:12px;
+  border:1px solid var(--line);
+}
+.aside{display:flex; flex-direction:column; gap:12px}
+.widget{background:var(--mid)}
+.widget h3{margin:.2rem 0 .4rem; color:#eaf6ff}
+.section{margin-top:12px}
+.section h2{
+  margin:.2rem 0 .5rem; color:#eaf6ff
+}
+.section-body{
+  background:var(--inner); border-radius:10px; padding:12px; border:1px solid var(--line)
+}
+.site-footer{
+  margin-top:12px; background:#0c4168; color:#dcedff;
+  border-radius:10px; text-align:center; padding:10px
+}
+
+/* Utilidades */
+.bullets{margin:.2rem 0 0 1.1rem}
+.steps{margin:.2rem 0 0 1.3rem}
+
+/* Responsivo */
+@media (max-width:980px){
+  .main-grid{grid-template-columns:1fr}
+}
